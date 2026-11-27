@@ -1,0 +1,11 @@
+{
+  "name": "talking-head-reel-edit",
+  "owner": { "name": "leroypinto1977" },
+  "plugins": [
+    {
+      "name": "talking-head-reel-edit",
+      "source": "./",
+      "description": "Turn raw talking-head footage into finished 9:16 Instagram reels in five caption formats, built with HyperFrames."
+    }
+  ]
+}

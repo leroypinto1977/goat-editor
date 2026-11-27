@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+# fonts and music are licensed: keep your own copies local
+skills/talking-head-reel-edit/assets/fonts/*
+!skills/talking-head-reel-edit/assets/fonts/README.md
+bgm/
+*.mp4
+*.mov
+*.m4a
+*.mp3
