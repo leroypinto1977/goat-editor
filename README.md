@@ -36,7 +36,13 @@ All five can come from one clip. Ask for "all 5 formats".
 curl -fsSL https://raw.githubusercontent.com/leroypinto1977/talking-head-reel-edit/main/install.sh | bash
 ```
 
-**Option 3: manual**
+**Option 3: download the ZIP** (works in the Claude apps too)
+
+Download [`talking-head-reel-edit.zip`](https://github.com/leroypinto1977/talking-head-reel-edit/releases/latest/download/talking-head-reel-edit.zip) from the latest release. Then either:
+- unzip it into `~/.claude/skills/` for Claude Code, or
+- upload the ZIP in Claude (Settings → Capabilities → Skills → Upload skill). Rendering still needs a machine with ffmpeg and HyperFrames, so Claude Code is the best fit.
+
+**Option 4: manual**
 
 ```bash
 git clone https://github.com/leroypinto1977/talking-head-reel-edit && cp -R talking-head-reel-edit/skills/talking-head-reel-edit ~/.claude/skills/
