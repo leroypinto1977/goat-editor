@@ -1,6 +1,13 @@
 {
   "name": "talking-head-reel-edit",
-  "owner": { "name": "leroypinto1977" },
+  "owner": {
+    "name": "Leroy Samuel",
+    "url": "https://github.com/leroypinto1977"
+  },
+  "metadata": {
+    "description": "Claude Code skills for editing talking-head footage into Instagram reels with HyperFrames.",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "talking-head-reel-edit",
