@@ -2,8 +2,8 @@
 __pycache__/
 *.pyc
 # fonts and music are licensed: keep your own copies local
-skills/talking-head-reel-edit/assets/fonts/*
-!skills/talking-head-reel-edit/assets/fonts/README.md
+skills/goat-editor/assets/fonts/*
+!skills/goat-editor/assets/fonts/README.md
 bgm/
 *.mp4
 *.mov

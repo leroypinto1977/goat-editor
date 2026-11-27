@@ -1,6 +1,6 @@
-# talking-head-reel-edit
+# GOAT Editor: `/goat-editor`
 
-A [Claude Code](https://claude.com/claude-code) skill that turns raw talking-head footage into finished **9:16 Instagram reels**. It handles Tamil, Tanglish or English speech and puts English captions on screen. Hand Claude a raw clip and it:
+A [Claude Code](https://claude.com/claude-code) skill that turns raw talking-head footage into finished **9:16 Instagram reels**. It handles Tamil, Tanglish or English speech and puts English captions on screen. Type **`/goat-editor`**, drop in your raw video, pick a format, and Claude:
 
 - **transcribes and translates** the speech, then removes repeated takes, breaths and pauses (jump cuts land inside pauses, with 30 ms audio fades);
 - writes a **hook title** for the first 5–7 s, based on the whole transcript, to make people keep watching;
@@ -19,34 +19,34 @@ A [Claude Code](https://claude.com/claude-code) skill that turns raw talking-hea
 | `hook-bar` | A white frame with a fixed red/black headline above the footage |
 | `big-word` | Huge poster words, podcast style |
 
-All five can come from one clip. Ask for "all 5 formats".
+All five can come from one clip: answer "all" when asked for the format.
 
 ## Install
 
-**Option 1: plugin (recommended).** Run these in Claude Code:
-
-```
-/plugin marketplace add leroypinto1977/talking-head-reel-edit
-/plugin install talking-head-reel-edit@talking-head-reel-edit
-```
-
-**Option 2: one-line script** (copies the skill into `~/.claude/skills`):
+**Option 1: one-line install (recommended, gives you `/goat-editor`).** Run this in a terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/leroypinto1977/talking-head-reel-edit/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/leroypinto1977/goat-editor/main/install.sh | bash
 ```
 
-**Option 3: download the ZIP** (works in the Claude apps too)
+**Option 2: download the ZIP.** Download [`goat-editor.zip`](https://github.com/leroypinto1977/goat-editor/releases/latest/download/goat-editor.zip) and unzip it into `~/.claude/skills/`. You get the same `/goat-editor` command.
 
-Download [`talking-head-reel-edit.zip`](https://github.com/leroypinto1977/talking-head-reel-edit/releases/latest/download/talking-head-reel-edit.zip) from the latest release. Then either:
-- unzip it into `~/.claude/skills/` for Claude Code, or
-- upload the ZIP in Claude (Settings → Capabilities → Skills → Upload skill). Rendering still needs a machine with ffmpeg and HyperFrames, so Claude Code is the best fit.
+**Option 3: Claude Code plugin.** Run these in Claude Code:
+
+```
+/plugin marketplace add leroypinto1977/goat-editor
+/plugin install goat-editor@goat-editor
+```
+
+Plugin skills are namespaced, so with this option the command is **`/goat-editor:goat-editor`**.
 
 **Option 4: manual**
 
 ```bash
-git clone https://github.com/leroypinto1977/talking-head-reel-edit && cp -R talking-head-reel-edit/skills/talking-head-reel-edit ~/.claude/skills/
+git clone https://github.com/leroypinto1977/goat-editor && cp -R goat-editor/skills/goat-editor ~/.claude/skills/
 ```
+
+Restart Claude Code (or open a new session) after installing.
 
 ### Requirements
 
@@ -57,34 +57,48 @@ git clone https://github.com/leroypinto1977/talking-head-reel-edit && cp -R talk
 
 ## Use
 
-In Claude Code, type something like:
+In Claude Code, type:
 
-> Edit `~/Videos/raw-take.mp4` into a reel, cine-serif format.
+```
+/goat-editor
+```
 
-> Make all 5 formats from this clip, with BGM from my sheet.
+Claude asks for two things:
 
-Claude follows `SKILL.md`. It probes the footage, transcribes, writes a plan (cuts, captions, hook, zooms), builds a HyperFrames project, shows a preview and renders. The reel lands next to the project in `~/Downloads/<slug>-reel/`.
+1. **Your raw video.** Drag the file into the chat or paste its path.
+2. **The format.** Claude looks at the footage, recommends one, and shows a picker: `bold-stack`, `cine-serif`, `letterbox`, `hook-bar`, `big-word`, or all five.
+
+It also asks whether you have a music track or BGM sheet, or want no music. Then it cuts, captions, adds the hook and music, shows a preview and renders. The finished reel lands in `~/Downloads/<slug>-reel/`.
+
+To skip the questions, pass the video and format directly:
+
+```
+/goat-editor ~/Videos/raw-take.mp4 cine-serif
+/goat-editor ~/Videos/raw-take.mp4 all
+```
+
+You can also just ask in plain words ("edit this clip into a reel"), and the skill triggers on its own.
 
 ## Fonts
 
-Font files are **not included** because they are licensed. Without them, the skill falls back to Inter and Playfair Display italic. To match the original look, add your own copies; [`assets/fonts/README.md`](skills/talking-head-reel-edit/assets/fonts/README.md) lists the expected file names.
+Font files are **not included** because they are licensed. Without them, the skill falls back to Inter and Playfair Display italic. To match the original look, add your own copies; [`assets/fonts/README.md`](skills/goat-editor/assets/fonts/README.md) lists the expected file names.
 
 ## Background music
 
 Point the skill at a Google Sheet BGM library with columns `BGM Name | link | Emotion 1 | Emotion 2 | Character | Movie name`. Claude reads the transcript, names the mood (love, happy, sad, mass/victory, thriller…), picks a matching instrumental and mixes it in:
 
 ```bash
-python3 skills/talking-head-reel-edit/scripts/add_bgm.py reel.mp4 track.m4a reel-bgm.mp4 --offset 5
+python3 skills/goat-editor/scripts/add_bgm.py reel.mp4 track.m4a reel-bgm.mp4 --offset 5
 ```
 
-The script sets the bed ~17 dB under the voice with gentle ducking while the speaker talks, loops and fades it, and normalises the mix to −14 LUFS. The video stream is copied untouched. See [`references/bgm.md`](skills/talking-head-reel-edit/references/bgm.md).
+The script sets the bed ~17 dB under the voice with gentle ducking while the speaker talks, loops and fades it, and normalises the mix to −14 LUFS. The video stream is copied untouched. See [`references/bgm.md`](skills/goat-editor/references/bgm.md).
 
 Only use music you have the rights to use.
 
 ## Layout
 
 ```
-skills/talking-head-reel-edit/
+skills/goat-editor/
   SKILL.md              workflow Claude follows
   references/           formats, caption rules, plan schema, BGM guide
   scripts/              transcribe, analyse, build_reel.py, cut_edit, add_bgm, normalise

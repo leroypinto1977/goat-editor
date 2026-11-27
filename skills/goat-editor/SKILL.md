@@ -1,11 +1,28 @@
 ---
-name: talking-head-reel-edit
+name: goat-editor
+argument-hint: "[raw-video-path] [format: bold-stack|cine-serif|letterbox|hook-bar|big-word|all]"
 description: Edit raw talking-head footage (Tamil, Tanglish or English speech) into a finished 9:16 Instagram reel with HyperFrames. Removes retakes and pauses with clean jump cuts, writes a scroll-stopping hook title for the first 5-7 s, adds word-timed English captions (2-3 small words, up to 5 big words, one cursive word), wide/tight zoom reframes and punch-ins, list badges and a progress bar, and background music picked by the reel's mood and ducked under the voice. Five formats: bold-stack (big stacked words on the chest), cine-serif (calm cinematic captions), letterbox (16:9 film band), hook-bar (white frame with a fixed headline) and big-word (huge poster words). Use whenever the user hands over raw footage, a talking-head, podcast or interview clip and asks to edit it, make a reel, add captions, cuts or BGM, or names one of these formats, even if they don't name the skill.
 ---
 
-# Talking-head reel edit
+# GOAT editor: talking-head reel edit
 
 You edit the user's raw footage into a reel that looks like it came from the same editor as their five reference reels. The formats, with every number, are in `references/formats.md`; read it first, every time. The caption craft (translation, phrasing, emphasis) is in `references/captions.md`, and it matters most: in the references the captions are the edit.
+
+## Starting: `/goat-editor`
+
+When the user types `/goat-editor` (with or without arguments), open with this short intake before any work:
+
+1. **Raw video.** If `$ARGUMENTS` or the message already names a video path, or a video is attached, use it. Otherwise ask: "Send me the raw video: drag the file in, or paste its path." Check that the file exists and that ffprobe can read it. If they send several clips, ask the order.
+2. **Format.** If `$ARGUMENTS` names a format (`bold-stack`, `cine-serif`, `letterbox`, `hook-bar`, `big-word` or `all`), use it. Otherwise probe the footage (`ffprobe` plus one frame), then ask with a question card (AskUserQuestion, multi-select allowed), recommending the best fit first from the table in `references/formats.md`:
+   - **bold-stack**: big stacked words on the chest, punchy and motivational
+   - **cine-serif**: calm, cinematic white captions with a big hook (emotional or psychology topics)
+   - **letterbox**: a 16:9 film band in a black frame (two people, or a cinematic look)
+   - **hook-bar**: a white frame with a fixed red/black headline (explainers, lists)
+   - **big-word**: huge poster words (podcast or interview)
+   "All five" is a valid answer: make every format from one shared cut and caption script.
+3. **Music** (one line, no extra card): "I'll pick background music to match the mood. Send a track or your BGM sheet if you have one, or say 'no music'."
+
+Then run the workflow below without further questions until the preview, unless something is blocking.
 
 The work is the same each time: **probe → choose format → transcribe → write the plan → build → check → preview → render**. `scripts/analyze_footage.py` drafts the jump cuts, and `scripts/build_reel.py` turns your `plan.json` into a HyperFrames project, so the look stays consistent from reel to reel. Your judgment goes into the plan: what to cut, where to punch in, how to translate, which word to emphasise.
 

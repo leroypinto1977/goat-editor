@@ -1,10 +1,10 @@
 {
-  "name": "talking-head-reel-edit",
-  "version": "1.0.0",
+  "name": "goat-editor",
+  "version": "1.1.0",
   "description": "Edit raw talking-head footage (Tamil/Tanglish or English) into finished 9:16 Instagram reels in five caption formats, with hook titles, word-timed captions, jump cuts, zooms, motion graphics and mood-matched BGM. Built on HyperFrames.",
   "author": { "name": "Leroy Samuel", "url": "https://github.com/leroypinto1977" },
-  "homepage": "https://github.com/leroypinto1977/talking-head-reel-edit",
-  "repository": "https://github.com/leroypinto1977/talking-head-reel-edit",
+  "homepage": "https://github.com/leroypinto1977/goat-editor",
+  "repository": "https://github.com/leroypinto1977/goat-editor",
   "license": "MIT",
   "keywords": ["video", "reels", "instagram", "captions", "hyperframes", "talking-head", "editing"]
 }
